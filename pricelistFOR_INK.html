@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InkTerran — 3D Моделирование и Дизайн</title>
+  <style>
+    :root {
+      --primary: #AF6A3B; /* Твой основной цвет — кофейно-оранжевый */
+      --primary-light: #D99C75;
+      --primary-dark: #8B4F2E;
+      --bg: #0a0a0a;
+      --card-bg: rgba(10, 10, 10, 0.6);
+      --border: rgba(175, 106, 59, 0.2);
+      --text: #fff9e6;
+      --text-muted: rgba(255, 249, 230, 0.7);
+      --transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      padding: 2rem;
+      min-height: 100vh;
+      background-image: radial-gradient(circle at 10% 20%, rgba(175, 106, 59, 0.05) 0%, transparent 20%),
+                        radial-gradient(circle at 90% 80%, rgba(175, 106, 59, 0.03) 0%, transparent 25%);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 1.5rem 0;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(to right, var(--primary-light), var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .social-links {
+      display: grid;
+      gap: 1rem;
+      margin: 2rem 0;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .social-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      border-radius: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      transition: var(--transition);
+      backdrop-filter: blur(10px);
+    }
+
+    .social-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(175, 106, 59, 0.5);
+      box-shadow: 0 8px 24px rgba(175, 106, 59, 0.25);
+    }
+
+    .social-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    }
+
+    .social-text .title {
+      font-weight: 600;
+      color: var(--primary-light);
+    }
+
+    .social-text .url {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .section {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--primary-dark);
+      color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .price-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.875rem 1.25rem;
+      border-radius: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+    }
+
+    .price-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(175, 106, 59, 0.4);
+      box-shadow: 0 6px 20px rgba(175, 106, 59, 0.15);
+    }
+
+    .price-desc {
+      color: var(--text);
+    }
+
+    .price-amount {
+      color: var(--primary-light);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-style: italic;
+      margin-top: 0.75rem;
+      padding-left: 1.25rem;
+    }
+
+    .info-box {
+      background: linear-gradient(135deg, rgba(175, 106, 59, 0.08), rgba(175, 106, 59, 0.05));
+      border: 1px solid var(--primary-dark);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .info-box .section-title {
+      border: none;
+      margin-bottom: 1rem;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-left: 1.5rem;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .info-bullet {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 0.25rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(175, 106, 59, 0.1);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 1.25rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .price-item,
+      .social-card {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>InkTerran</h1>
+      <p class="subtitle">Прайс-лист на услуги 3D моделирования и дизайна</p>
+    </header>
+
+    <!-- СОЦСЕТИ ВВЕРХУ -->
+    <div class="section">
+      <h2 class="section-title">➤ Мои соц.сети</h2>
+      <div class="social-links">
+        <a href="https://t.me/miniZRC" target="_blank" class="social-card">
+          <div class="social-icon">✉️</div>
+          <div class="social-text">
+            <div class="title">Телеграм канал</div>
+            <div class="url">t.me/miniZRC</div>
+          </div>
+        </a>
+        <a href="https://t.me/InkTerran" target="_blank" class="social-card">
+          <div class="social-icon">👤</div>
+          <div class="social-text">
+            <div class="title">Мой Telegram</div>
+            <div class="url">t.me/InkTerran</div>
+          </div>
+        </a>
+        <a href="https://discord.gg/hy8js4DnHf" target="_blank" class="social-card">
+          <div class="social-icon">💬</div>
+          <div class="social-text">
+            <div class="title">Discord сервер</div>
+            <div class="url">discord.gg/hy8js4DnHf</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">➤ Модели</h2>
+      <div class="price-list">
+        <div class="price-item">
+          <span class="price-desc">Предметы</span>
+          <span class="price-amount">от 70 ₽</span>
+        </div>
+        <div class="price-item">
+          <span class="price-desc">Декоративные предметы (блоки)</span>
+          <span class="price-amount">от 120 ₽</span>
+        </div>
+        <div class="price-item">
+          <span class="price-desc">Морф (маленький и средний)</span>
+          <span class="price-amount">от 300 ₽</span>
+        </div>
+        <div class="price-item">
+          <span class="price-desc">Морф с анимациями (до 5-ти штук)</span>
+          <span class="price-amount">от 500 ₽</span>
+        </div>
+        <div class="price-item">
+          <span class="price-desc">Большой морф (более 3-х блоков)</span>
+          <span class="price-amount">от 700 ₽</span>
+        </div>
+        <div class="price-item">
+          <span class="price-desc">Модель дерева</span>
+          <span class="price-amount">от 900 ₽</span>
+        </div>
+      </div>
+      <p class="note">* Модель в разрешении 32×32 — цена +20%</p>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">➤ Техника</h2>
+      <div class="price-list">
+        <div class="price-item">
+          <span class="price-desc">Модель мотоцикла</span>
+          <span class="price-amount">от 300 ₽</span>
+        </div>
+        <div class="price-item">
+          <span class="price-desc">Модель легкового автомобиля</span>
+          <span class="price-amount">от 800 ₽</span>
+        </div>
+        <div class="price-item">
+          <span class="price-desc">Модель крупногабаритного автомобиля</span>
+          <span class="price-amount">от 1400 ₽</span>
+        </div>
+        <div class="price-item">
+          <span class="price-desc">Модель другого формата</span>
+          <span class="price-amount">от 1200 ₽</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">➤ Другие услуги</h2>
+      <div class="price-list">
+        <div class="price-item">
+          <span class="price-desc">Анимации отдельно (5 штук)</span>
+          <span class="price-amount">от 250 ₽</span>
+        </div>
+        <div class="price-item">
+          <span class="price-desc">Перекрас небольшой модели</span>
+          <span class="price-amount">от 200 ₽</span>
+        </div>
+        <div class="price-item">
+          <span class="price-desc">Перекрас крупногабаритной модели</span>
+          <span class="price-amount">от 500 ₽</span>
+        </div>
+        <div class="price-item">
+          <span class="price-desc">Перекрас сверхгабаритной модели</span>
+          <span class="price-amount">от 1800 ₽</span>
+        </div>
+        <div class="price-item">
+          <span class="price-desc">Реворк модели (средней и меньше)</span>
+          <span class="price-amount">от 250 ₽</span>
+        </div>
+        <div class="price-item">
+          <span class="price-desc">Реворк модели (крупной)</span>
+          <span class="price-amount">от 600 ₽</span>
+        </div>
+        <div class="price-item">
+          <span class="price-desc">Рескин скина (16×16)</span>
+          <span class="price-amount">от 300 ₽</span>
+        </div>
+        <div class="price-item">
+          <span class="price-desc">Рескин скина (32×32)</span>
+          <span class="price-amount">от 500 ₽</span>
+        </div>
+        <div class="price-item">
+          <span class="price-desc">Превью (примеры работ по запросу)</span>
+          <span class="price-amount">от 450 ₽</span>
+        </div>
+        <div class="price-item">
+          <span class="price-desc">Оформление YouTube канала</span>
+          <span class="price-amount">от 1200 ₽</span>
+        </div>
+        <div class="price-item">
+          <span class="price-desc">Создание карты (ландшафт)</span>
+          <span class="price-amount">от 250 ₽</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <h2 class="section-title">➤ Важная информация</h2>
+      <div class="info-list">
+        <div class="info-item">
+          <span class="info-bullet">•</span>
+          <span>Взимается предоплата в размере 50% от суммы заказа</span>
+        </div>
+        <div class="info-item">
+          <span class="info-bullet">•</span>
+          <span>InkTerran в праве отказаться от заказа в ходе работы, не объясняя причин. В таком случае предоплата возвращается, если заказ выполнен менее 50 процентов</span>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2025 InkTerran. Все права защищены.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Плавное появление при скролле
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.section, .info-box, footer').forEach(el => {
+        el.style.opacity = 0;
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
